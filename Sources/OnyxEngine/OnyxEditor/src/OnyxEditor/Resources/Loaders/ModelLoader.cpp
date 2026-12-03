@@ -65,8 +65,12 @@ void OnyxEditor::Resources::Loaders::ModelLoader::GenerateModelMaterials(Model& 
 
 	for (auto& materialData : p_model.m_materialData)
 	{
+		// Material indices come from the model meshes, a skipped material keeps its slot.
 		if (materialData.Name.empty())
+		{
+			materialIndex++;
 			continue;
+		}
 
 		Material* material = p_model.m_materials[materialIndex];
 
