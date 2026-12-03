@@ -49,22 +49,21 @@ namespace AmberGL::SoftwareRenderer::Programs
 		glm::vec4 ProcessFragment();
 
 		template<typename T>
-		const T& GetUBOAs(size_t offset) const
+		T GetUBOAs(size_t offset) const
 		{
 			T value{};
 			if (!AmberGL::GetUBOData(0, offset, sizeof(T), &value)) 
 			{
-				static T defaultValue{};
-				return defaultValue;
+				return T{};
 			}
 
 			return value;
 		}
 
-		const glm::mat4& GetUBOModelMatrix() const { return GetUBOAs<glm::mat4>(0); }
-		const glm::mat4& GetUBOViewMatrix() const { return GetUBOAs<glm::mat4>(sizeof(glm::mat4)); }
-		const glm::mat4& GetUBOProjectionMatrix() const { return GetUBOAs<glm::mat4>(2 * sizeof(glm::mat4)); }
-		const glm::vec3& GetUBOCameraPosition() const { return GetUBOAs<glm::vec3>(3 * sizeof(glm::mat4)); }
+		glm::mat4 GetUBOModelMatrix() const { return GetUBOAs<glm::mat4>(0); }
+		glm::mat4 GetUBOViewMatrix() const { return GetUBOAs<glm::mat4>(sizeof(glm::mat4)); }
+		glm::mat4 GetUBOProjectionMatrix() const { return GetUBOAs<glm::mat4>(2 * sizeof(glm::mat4)); }
+		glm::vec3 GetUBOCameraPosition() const { return GetUBOAs<glm::vec3>(3 * sizeof(glm::mat4)); }
 		float GetUBOTime() const { return GetUBOAs<float>(3 * sizeof(glm::mat4) + sizeof(glm::vec3)); }
 
 		template<typename T>
