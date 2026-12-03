@@ -321,12 +321,17 @@ void OnyxEditor::Resources::Parsers::OBJParser::ParseIndices(const std::string_v
 			vt--;
 			vn--;
 		}
-		else if (sscanf_s(token.c_str(), "%d//%d", &v, &vt, &vn) == 2)
+		else if (sscanf_s(token.c_str(), "%d//%d", &v, &vn) == 2)
 		{
 			v--;
 			vn--;
 		}
-		else if (sscanf_s(token.c_str(), "%d", &v, &vt, &vn) == 1)
+		else if (sscanf_s(token.c_str(), "%d/%d", &v, &vt) == 2)
+		{
+			v--;
+			vt--;
+		}
+		else if (sscanf_s(token.c_str(), "%d", &v) == 1)
 		{
 			v--;
 		}
