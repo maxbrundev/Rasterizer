@@ -30,11 +30,14 @@ namespace OnyxEditor::Resources
 		}
 
 		template<typename T>
-		const T& GetUniform(const std::string& p_name)
+		T GetUniform(const std::string& p_name) const
 		{
-			if (m_uniformsData.find(p_name) != m_uniformsData.end())
+			if (const auto uniform = m_uniformsData.find(p_name); uniform != m_uniformsData.end())
 			{
-				return std::any_cast<T>(m_uniformsData.at(p_name));
+				if (const T* value = std::any_cast<T>(&uniform->second))
+				{
+					return *value;
+				}
 			}
 
 			return T();
